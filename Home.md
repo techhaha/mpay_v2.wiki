@@ -1,1 +1,0 @@
-Welcome to the 码支付 V2 wiki!
