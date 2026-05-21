@@ -1,5 +1,7 @@
 # MPAY Wiki
 
+![码支付Logo](https://foruda.gitee.com/images/1779352690595058298/81c08ce0_12697045.png "logo1.png")
+
 本目录是 MPAY_V2 项目的交付型 Wiki，已按 Gitee 浏览方式整理：顶层只保留推荐主目录 `00-16`，截图、接口 JSON、插件配置、日志样例和反向代理配置都合并到对应章节正文中。
 
 它面向三类读者：
