@@ -156,20 +156,9 @@ php /www/wwwroot/pay.example.com/start.php start
 
 ## 10. 配置 Nginx 反向代理
 
-在站点“伪静态”中写入以下规则。静态文件由 Nginx 返回，动态请求交给 Webman；ePay V1 的三个 `.php` 兼容入口会转换到实际的 Webman 路由。
+在站点“伪静态”中写入以下规则。静态文件由 Nginx 返回，动态请求交给 Webman；ePay V1 的三个 `.php` 兼容入口已经由 Webman 路由直接承接，不需要在 Nginx 中单独改写。
 
 ```nginx
-# ePay V1 兼容入口
-location ~ ^/(submit|mapi|api)\.php$ {
-    proxy_set_header Host $http_host;
-    proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
-    proxy_set_header X-Forwarded-Proto $scheme;
-    proxy_set_header X-Real-IP $remote_addr;
-    proxy_http_version 1.1;
-    proxy_set_header Connection "";
-    proxy_pass http://127.0.0.1:8787/$1;
-}
-
 location / {
     try_files $uri $uri/ @mpay_webman;
 }
@@ -182,10 +171,6 @@ location @mpay_webman {
     proxy_http_version 1.1;
     proxy_set_header Connection "";
     proxy_pass http://127.0.0.1:8787;
-}
-
-location ~ \.php$ {
-    return 404;
 }
 
 location ^~ /.well-known/ {
@@ -322,7 +307,7 @@ mysqldump -h 127.0.0.1 -u mpay -p --single-transaction mpay > mpay-backup.sql
 | Redis 扩展未启用 | `php -m` 是否存在 `redis`，确认修改的是 CLI 使用的 `php.ini` |
 | `runtime` 不可写 | Webman 实际用户、目录所有者与权限 |
 | 安装后业务进程未启动 | `runtime/install.lock` 是否存在，并重启 Webman |
-| 页面能开但接口 404 | 运行目录、伪静态、8787 代理和 ePay V1 路由转换 |
+| 页面能开但接口 404 | 运行目录、伪静态、8787 代理和 ePay V1 `.php` 原始路径是否交给 Webman |
 | 修改代码未生效 | Webman 常驻内存，需要 reload 或 restart |
 
 部署完成后，如需码牌网页流水监听，再按运行时安装 [直连版监听工具](./直连版监听工具部署安装教程.md) 和 [浏览器版监听工具](./浏览器版监听工具安装部署教程.md)。

@@ -214,20 +214,12 @@ test -f data/mpay/runtime/install.lock && echo '安装锁已生成'
 /www/wwwroot/mpay-docker/data/mpay/public
 ```
 
+核心配置中不需要单独处理 `/submit.php`、`/mapi.php`、`/api.php`。这三个 ePay V1 兼容入口已经由 Webman 路由直接注册，Nginx 保留原始 URI 代理即可。
+
 核心配置：
 
 ```nginx
 root /www/wwwroot/mpay-docker/data/mpay/public;
-
-location ~ ^/(submit|mapi|api)\.php$ {
-    proxy_set_header Host $http_host;
-    proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
-    proxy_set_header X-Forwarded-Proto $scheme;
-    proxy_set_header X-Real-IP $remote_addr;
-    proxy_http_version 1.1;
-    proxy_set_header Connection "";
-    proxy_pass http://127.0.0.1:8787/$1;
-}
 
 location ^~ /storage/ {
     try_files $uri =404;
@@ -249,10 +241,6 @@ location @mpay_webman {
     proxy_pass http://127.0.0.1:8787;
 }
 
-location ~ \.php$ {
-    return 404;
-}
-
 location ^~ /.well-known/ {
     allow all;
 }
@@ -262,7 +250,7 @@ location ~ /\. {
 }
 ```
 
-如果修改了 `MPAY_HTTP_PORT`，上述两个 `proxy_pass` 端口也要同步修改。检查并重载 Nginx：
+如果修改了 `MPAY_HTTP_PORT`，上述 `proxy_pass` 端口也要同步修改。检查并重载 Nginx：
 
 ```bash
 nginx -t
