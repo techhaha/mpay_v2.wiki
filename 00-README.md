@@ -51,6 +51,7 @@
 
 | 教程 | 说明 |
 | --- | --- |
+| [付呗收款单插件说明](./付呗收款单插件说明.md) | 一次创建固定金额收款单，Go 汇总监听，以标题中的完整支付单号确认。 |
 | [MPAY V2 宝塔源码包部署教程](./MPAY-V2-宝塔源码包部署教程.md) | 使用发行版 `mpay.zip`、宝塔、PHP CLI、MySQL、Redis 和 Nginx 部署 MPAY。 |
 | [MPAY V2 Docker 部署教程](./MPAY-V2-Docker部署教程.md) | 使用 `mpay-docker.zip` 一键部署 MPAY、MySQL 和 Redis。 |
 | [直连版监听工具部署安装教程](./直连版监听工具部署安装教程.md) | 安装 Go 直连 watcher 客户镜像，配置 Redis、授权、运行监控和升级回滚。 |
