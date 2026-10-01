@@ -4,7 +4,11 @@
 
 已有运行数据时先读 [升级备份与回滚](22-升级备份与回滚)。本页只讲首次安装和安装后的基础验收。
 
-视频：[MPAY V2 Docker 安装教程](https://www.bilibili.com/video/BV1TXhe69ENi/?share_source=copy_web)。
+## 安装视频
+
+**[播放视频：MPAY V2 Docker 安装教程（哔哩哔哩）](https://www.bilibili.com/video/BV1TXhe69ENi/?share_source=copy_web)**
+
+本视频对应主程序部署，不是监听工具安装。配套图文从下方第 1 节开始；当前包名、端口及持久化位置以正文和发行包 README 为准。
 
 ## 1. 准备服务器与文件
 

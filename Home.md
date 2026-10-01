@@ -2,6 +2,16 @@
 
 从安装、配置收款到商户接入与二次开发，按你要完成的任务开始阅读。
 
+## 安装视频教程
+
+| 安装方式 | 直接观看视频 | 配套图文 |
+| --- | --- | --- |
+| 宝塔安装主程序 `mpay.zip` | **[播放：宝塔面板源码安装](https://www.bilibili.com/video/BV138bw6aEK5/?share_source=copy_web)** | [宝塔安装步骤](03-宝塔发行包安装) |
+| Docker 安装主程序 | **[播放：MPAY V2 Docker 安装](https://www.bilibili.com/video/BV1TXhe69ENi/?share_source=copy_web)** | [Docker 安装步骤](04-Docker安装) |
+| Docker 安装配套监听工具 | **[播放：收款监听工具安装](https://www.bilibili.com/video/BV11dhe6DEe4/?share_source=copy_web)** | [直连/浏览器版安装步骤](05-监听工具安装) |
+
+视频演示实际操作，图文补充当前包名、配置与注意事项。主程序先选宝塔或 Docker 一种方式；监听工具仅在所选插件需要时安装。
+
 **第一次来？先看[完整目录与阅读路线](00-开始阅读)，再确认[功能与插件能力](02-功能与插件能力清单)是否适合你的场景。**
 
 ## 安装与使用
@@ -46,3 +56,14 @@
 - [运行监控与故障排查](23-运行监控与故障排查)
 
 源码、发行包和监听镜像可能不是同一批版本。请按各章注明的适用范围选择，已实现能力与真实渠道验证分别确认。
+
+## 项目入口
+
+| 入口 | 地址 |
+| --- | --- |
+| 项目介绍与 README | [Gitee 项目](https://gitee.com/technical-laohu/mpay_v2_webman) · [GitHub 项目](https://github.com/techhaha/mpay_v2) |
+| 发行版下载 | [Gitee 发行版](https://gitee.com/technical-laohu/mpay_v2_webman/releases) · [GitHub 发行版](https://github.com/techhaha/mpay_v2/releases) |
+| 在线体验 | [演示站](https://test.qcjy.cc)，账号以项目 README 的“演示环境”为准 |
+| 问题反馈 | [Gitee Issues](https://gitee.com/technical-laohu/mpay_v2_webman/issues) · [GitHub Issues](https://github.com/techhaha/mpay_v2/issues)；先按[排障与反馈要求](23-运行监控与故障排查)整理脱敏信息 |
+
+演示账号不是新安装站点的默认账号。不要向共享演示环境提交真实私钥、上游凭证、证件或银行卡资料，也不要把演示站当作真实资金测试环境。许可证及上游致谢见项目仓库的 `LICENSE` 与 README。

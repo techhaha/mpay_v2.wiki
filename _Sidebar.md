@@ -5,6 +5,12 @@
 - [项目介绍与方案选择](01-项目介绍与方案选择)
 - [功能与插件能力清单](02-功能与插件能力清单)
 
+## 安装视频
+
+- [播放：宝塔主程序安装](https://www.bilibili.com/video/BV138bw6aEK5/?share_source=copy_web)
+- [播放：Docker 主程序安装](https://www.bilibili.com/video/BV1TXhe69ENi/?share_source=copy_web)
+- [播放：配套监听工具安装](https://www.bilibili.com/video/BV11dhe6DEe4/?share_source=copy_web)
+
 ## 安装与使用
 
 - [宝塔发行包安装](03-宝塔发行包安装)
