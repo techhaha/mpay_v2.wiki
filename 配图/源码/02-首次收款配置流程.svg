@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1450" viewBox="0 0 1000 1450" role="img" aria-labelledby="title desc">
+<title id="title">MPAY 首次收款配置流程</title><desc id="desc">平台通道的配置顺序及路由、付款和商户通知的不同检查含义。</desc>
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0L7 4L0 8" fill="none" stroke="#62706b" stroke-width="1.5"/></marker></defs>
+<style>text{font-family:'Microsoft YaHei','Noto Sans CJK SC',sans-serif;fill:#182a25;letter-spacing:0}.k{font-size:21px;fill:#167965;font-weight:700}.h{font-size:42px;font-weight:700}.sub{font-size:23px;fill:#51645e}.head{font-size:28px;font-weight:700}.body{font-size:23px}.small{font-size:21px;fill:#51645e}.num{font-size:26px;fill:white;font-weight:700}.edge{stroke:#62706b;stroke-width:2;fill:none;marker-end:url(#arrow)}.box{fill:#f6f8f7;stroke:#dbe5e0;stroke-width:1.5}</style>
+<rect width="1000" height="1450" fill="white"/>
+<text x="48" y="48" class="k">MPAY / 配置流程</text><text x="950" y="48" class="k" text-anchor="end">02</text>
+<text x="48" y="108" class="h">首次收款：配置顺序与检查</text>
+<text x="48" y="150" class="sub">以下为平台通道路径；每一步保存后，再建立下一层关联。</text>
+<circle cx="72" cy="226" r="24" fill="#167965"/><text x="72" y="235" text-anchor="middle" class="num">1</text>
+<rect x="122" y="183" width="830" height="94" rx="6" class="box"/><text x="147" y="221" class="head">建立商户及分组</text><text x="147" y="256" class="body">确认商户归属、状态和使用的支付方式。</text>
+<path d="M536 282V313" class="edge"/>
+<circle cx="72" cy="365" r="24" fill="#167965"/><text x="72" y="374" text-anchor="middle" class="num">2</text>
+<rect x="122" y="322" width="830" height="94" rx="6" class="box"/><text x="147" y="360" class="head">确认支付方式与插件</text><text x="147" y="395" class="body">安装版本包含插件，上游账号开通所需产品。</text>
+<path d="M536 421V452" class="edge"/>
+<circle cx="72" cy="504" r="24" fill="#167965"/><text x="72" y="513" text-anchor="middle" class="num">3</text>
+<rect x="122" y="461" width="830" height="94" rx="6" class="box"/><text x="147" y="499" class="head">创建插件配置</text><text x="147" y="534" class="body">填写上游账号、密钥或码牌字段，不填 MPAY 登录密码。</text>
+<path d="M536 560V591" class="edge"/>
+<circle cx="72" cy="643" r="24" fill="#167965"/><text x="72" y="652" text-anchor="middle" class="num">4</text>
+<rect x="122" y="600" width="830" height="94" rx="6" class="box"/><text x="147" y="638" class="head">创建并启用支付通道</text><text x="147" y="673" class="body">绑定对应插件配置和支付方式，设置金额范围及限额。</text>
+<path d="M536 699V730" class="edge"/>
+<circle cx="72" cy="782" r="24" fill="#167965"/><text x="72" y="791" text-anchor="middle" class="num">5</text>
+<rect x="122" y="739" width="830" height="94" rx="6" class="box"/><text x="147" y="777" class="head">建立轮询组与分组绑定</text><text x="147" y="812" class="body">商户分组按支付方式绑定轮询组，组内加入可用通道。</text>
+<path d="M536 838V869" class="edge"/>
+<circle cx="72" cy="921" r="24" fill="#256c9f"/><text x="72" y="930" text-anchor="middle" class="num">6</text>
+<rect x="122" y="878" width="830" height="94" rx="6" fill="#edf5fc" stroke="#9fbdd2"/><text x="147" y="916" class="head">路由预览：确认能命中通道</text><text x="147" y="951" class="body">核对分组、支付方式和金额；这一步不建单、不扣款。</text>
+<path d="M536 977V1008" class="edge"/>
+<circle cx="72" cy="1060" r="24" fill="#256c9f"/><text x="72" y="1069" text-anchor="middle" class="num">7</text>
+<rect x="122" y="1017" width="830" height="94" rx="6" fill="#edf5fc" stroke="#9fbdd2"/><text x="147" y="1055" class="head">部署者自行核对授权的小额收款</text><text x="147" y="1090" class="body">核对收银台、上游实收与原支付单；生成二维码不等于到账。</text>
+<path d="M536 1116V1147" class="edge"/>
+<circle cx="72" cy="1199" r="24" fill="#167965"/><text x="72" y="1208" text-anchor="middle" class="num">8</text>
+<rect x="122" y="1156" width="830" height="94" rx="6" fill="#edf7f4" stroke="#7cae9f"/><text x="147" y="1194" class="head">业务系统核对商户通知</text><text x="147" y="1229" class="body">验签、幂等处理并应答；MPAY 支付成功不等于通知已处理。</text>
+<line x1="48" y1="1291" x2="952" y2="1291" stroke="#dbe5e0"/>
+<text x="48" y="1332" class="body">需要监听的插件：完成对应工具、账号和系统监听配置后再下单。</text>
+<text x="48" y="1372" class="body">商户自建通道：维护自己的配置与通道，按商户“通道选择”启用。</text>
+<text x="48" y="1420" class="small">说明图，不代表真实支付验收。商户自建路径不要求照搬平台分组编排。</text>
+</svg>

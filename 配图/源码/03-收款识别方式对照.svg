@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1430" viewBox="0 0 1000 1430" role="img" aria-labelledby="title desc">
+<title id="title">静态金额、付款备注与动态码收款的区别</title><desc id="desc">金额模式按识别金额付款，备注模式同时核对原金额和备注；动态码按各插件协议核对成功流水，Pretran 不用建码 UUID 匹配。</desc>
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0L7 4L0 8" fill="none" stroke="#62706b" stroke-width="1.5"/></marker></defs>
+<style>text{font-family:'Microsoft YaHei','Noto Sans CJK SC',sans-serif;fill:#182a25;letter-spacing:0}.k{font-size:21px;fill:#167965;font-weight:700}.h{font-size:40px;font-weight:700}.sub{font-size:23px;fill:#51645e}.head{font-size:28px;font-weight:700}.body{font-size:24px}.small{font-size:21px;fill:#51645e}.amount{font-size:33px;font-weight:700}.edge{stroke:#62706b;stroke-width:2;fill:none;marker-end:url(#arrow)}</style>
+<rect width="1000" height="1430" fill="white"/>
+<text x="48" y="48" class="k">MPAY / 模式对照</text><text x="950" y="48" class="k" text-anchor="end">03</text>
+<text x="48" y="108" class="h">三种收款方式，确认依据不同</text>
+<text x="48" y="151" class="sub">先看插件实际提供的模式；以下金额和备注均为说明示例。</text>
+<rect x="48" y="190" width="904" height="270" rx="6" fill="#f0f8f5"/>
+<text x="70" y="232" class="head">1  金额变动</text><text x="928" y="231" text-anchor="end" class="small">amount / 已有静态码</text>
+<rect x="70" y="259" width="253" height="111" rx="5" fill="white" stroke="#9ebfb3"/><text x="94" y="297" class="body">原业务金额</text><text x="94" y="345" class="amount">10.00 元</text>
+<path d="M329 315H362" class="edge"/>
+<rect x="374" y="259" width="253" height="111" rx="5" fill="white" stroke="#9ebfb3"/><text x="398" y="297" class="body">页面识别金额</text><text x="398" y="345" class="amount">10.03 元</text>
+<path d="M633 315H666" class="edge"/>
+<rect x="678" y="259" width="253" height="111" rx="5" fill="white" stroke="#9ebfb3"/><text x="702" y="297" class="body">付款人实付</text><text x="702" y="345" class="amount">10.03 元</text>
+<text x="70" y="408" class="body">按页面金额付款，不改回原价；在有效范围内唯一匹配。</text>
+<text x="70" y="441" class="small">识别偏移不是手续费，确认后仍按原业务金额处理订单。</text>
+<rect x="48" y="485" width="904" height="270" rx="6" fill="#edf5fc"/>
+<text x="70" y="527" class="head">2  付款备注</text><text x="928" y="526" text-anchor="end" class="small">remark / 已有静态码</text>
+<rect x="70" y="554" width="253" height="111" rx="5" fill="white" stroke="#a4bdd1"/><text x="94" y="592" class="body">原业务金额</text><text x="94" y="640" class="amount">10.00 元</text>
+<path d="M329 610H362" class="edge"/>
+<rect x="374" y="554" width="253" height="111" rx="5" fill="white" stroke="#a4bdd1"/><text x="398" y="592" class="body">本单备注码</text><text x="398" y="640" class="amount">4826</text>
+<path d="M633 610H666" class="edge"/>
+<rect x="678" y="554" width="253" height="111" rx="5" fill="white" stroke="#a4bdd1"/><text x="702" y="592" class="body">实付 10.00 元</text><text x="702" y="635" class="body">同时填写 4826</text>
+<text x="70" y="703" class="body">原金额与付款备注必须同时正确，不能只凭备注确认。</text>
+<text x="70" y="736" class="small">只有上游确实返回付款方备注的插件和来源，才可使用。</text>
+<rect x="48" y="780" width="904" height="420" rx="6" fill="#fbf7ea"/>
+<text x="70" y="822" class="head">3  动态码 / 每单收款单</text>
+<text x="70" y="858" class="small">付款入口随本单生成；同属动态收款，不代表匹配协议相同。</text>
+<rect x="70" y="882" width="253" height="94" rx="5" fill="white" stroke="#d0be81"/><text x="94" y="920" class="body">原支付单</text><text x="94" y="955" class="body">及本单识别信息</text>
+<path d="M329 929H362" class="edge"/>
+<rect x="374" y="882" width="253" height="94" rx="5" fill="white" stroke="#d0be81"/><text x="398" y="920" class="body">插件创建</text><text x="398" y="955" class="body">本单付款入口</text>
+<path d="M633 929H666" class="edge"/>
+<rect x="678" y="882" width="253" height="94" rx="5" fill="white" stroke="#d0be81"/><text x="702" y="920" class="body">付款人确认</text><text x="702" y="955" class="body">等待真实成功流水</text>
+<line x1="70" y1="1000" x2="930" y2="1000" stroke="#d0be81"/>
+<text x="70" y="1040" class="body" font-weight="700">天阙 Pretran 动态模式</text>
+<text x="70" y="1078" class="small">原金额 + 4 位备注建码，不偏移金额。</text>
+<text x="70" y="1114" class="small">确认时核对详情备注与原金额等条件。</text>
+<text x="70" y="1150" class="small">建码 UUID 不是付款流水匹配号。</text>
+<line x1="505" y1="1020" x2="505" y2="1172" stroke="#d0be81"/>
+<text x="530" y="1040" class="body" font-weight="700">其他动态码 / 收款单</text>
+<text x="530" y="1078" class="small">按创建时保存的平台单号、</text>
+<text x="530" y="1114" class="small">收款单或页面标识等协议确认。</text>
+<text x="530" y="1150" class="small">例如缴费易，不能仅凭同金额匹配。</text>
+<text x="48" y="1252" class="head">所有方式都还要核对</text>
+<text x="48" y="1292" class="body">收款主体 · 通道归属 · 成功状态 · 支付方式 · 原订单时间窗口</text>
+<text x="48" y="1333" class="small">获取二维码不等于支付成功；本地过期也不保证上游入口失效。</text>
+<text x="48" y="1398" class="small">说明图，不是收款凭证。详细配置和例外规则以对应插件教程为准。</text>
+</svg>

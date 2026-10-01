@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1420" viewBox="0 0 1000 1420" role="img" aria-labelledby="title desc">
+<title id="title">MPAY 流水监听支付确认链路</title><desc id="desc">Webman 派发任务，对应 watcher 查询上游流水，经 Redis Queue 返回 PHP 核验，最终由支付核心推进状态并发出商户通知。</desc>
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0L7 4L0 8" fill="none" stroke="#62706b" stroke-width="1.5"/></marker></defs>
+<style>text{font-family:'Microsoft YaHei','Noto Sans CJK SC',sans-serif;fill:#182a25;letter-spacing:0}.k{font-size:21px;fill:#167965;font-weight:700}.h{font-size:42px;font-weight:700}.sub{font-size:23px;fill:#51645e}.head{font-size:27px;font-weight:700}.body{font-size:23px}.small{font-size:21px;fill:#51645e}.edge{stroke:#62706b;stroke-width:2;fill:none;marker-end:url(#arrow)}.box{fill:#f0f8f5;stroke:#9ebfb3;stroke-width:1.5}.note{fill:#f6f8f7;stroke:#dbe5e0;stroke-width:1.5}</style>
+<rect width="1000" height="1420" fill="white"/>
+<text x="48" y="48" class="k">MPAY / 监听链路</text><text x="950" y="48" class="k" text-anchor="end">04</text>
+<text x="48" y="108" class="h">流水怎样成为支付成功</text>
+<text x="48" y="150" class="sub">箭头表示任务与消息路径，不表示资金转移。</text>
+<rect x="48" y="185" width="605" height="98" rx="6" class="box"/><text x="72" y="223" class="head">1  待支付订单 + 启用配置</text><text x="72" y="258" class="body">MPAY 保存本单金额、归属与识别信息。</text>
+<path d="M351 289V319" class="edge"/>
+<rect x="48" y="330" width="605" height="122" rx="6" class="box"/><text x="72" y="369" class="head">2  Webman 生成快照并派发任务</text><text x="72" y="405" class="body">按插件声明投到 direct / browser Stream。</text><text x="72" y="435" class="small">两种 runtime 各有 query 与 prelogin，共四条。</text>
+<rect x="724" y="185" width="228" height="267" rx="6" class="note"/><text x="744" y="224" class="body" font-weight="700">运行时按编码选</text><text x="744" y="265" class="small">direct 或 browser</text><text x="744" y="301" class="small">只消费自己的任务。</text><text x="744" y="354" class="small">失败不会自动切换</text><text x="744" y="390" class="small">到另一个运行时。</text>
+<path d="M351 458V490" class="edge"/>
+<rect x="48" y="501" width="605" height="134" rx="6" fill="#edf5fc" stroke="#a4bdd1"/><text x="72" y="541" class="head">3  对应 watcher 查询真实流水</text><text x="72" y="578" class="body">登录、会话维护、范围过滤、流水归一化。</text><text x="72" y="612" class="small">不访问 MPAY 业务数据库，不修改支付单。</text>
+<rect x="774" y="501" width="178" height="134" rx="6" fill="#fbf7ea" stroke="#d0be81"/><text x="796" y="543" class="body" font-weight="700">上游平台</text><text x="796" y="579" class="small">实际交易</text><text x="796" y="612" class="small">及成功流水</text>
+<path d="M660 538H765" class="edge" stroke-dasharray="5 4"/><text x="677" y="525" class="small">查询</text>
+<path d="M766 604H662" class="edge" stroke-dasharray="5 4"/><text x="677" y="593" class="small">流水</text>
+<path d="M351 641V673" class="edge"/>
+<rect x="48" y="684" width="605" height="99" rx="6" fill="#fbf7ea" stroke="#d0be81"/><text x="72" y="723" class="head">4  receipt_flow_notify</text><text x="72" y="759" class="body">Webman Redis Queue，不是第五条 Stream。</text>
+<path d="M351 789V821" class="edge"/>
+<rect x="48" y="832" width="605" height="123" rx="6" class="box"/><text x="72" y="871" class="head">5  PHP 消费者与支付插件核验</text><text x="72" y="906" class="body">去重、定位原单，再核对平台约定的证据。</text><text x="72" y="937" class="small">主体、金额、方式、时间，以及单号或备注等。</text>
+<rect x="724" y="684" width="228" height="271" rx="6" class="note"/><text x="744" y="724" class="body" font-weight="700">两个边界</text><text x="744" y="768" class="small">预登录只探测会话，</text><text x="744" y="801" class="small">不投递收款流水。</text><text x="744" y="847" class="small">部分插件由 PHP</text><text x="744" y="880" class="small">补查上游详情后，</text><text x="744" y="913" class="small">再作最终核对。</text>
+<path d="M351 961V993" class="edge"/>
+<rect x="48" y="1004" width="605" height="99" rx="6" class="box"/><text x="72" y="1043" class="head">6  支付核心推进订单状态</text><text x="72" y="1079" class="body">确认可信结果，按生命周期处理幂等与后续业务。</text>
+<path d="M351 1109V1141" class="edge"/>
+<rect x="48" y="1152" width="605" height="99" rx="6" class="box"/><text x="72" y="1191" class="head">7  商户通知任务送达业务系统</text><text x="72" y="1227" class="body">商户验签、幂等处理并按协议应答。</text>
+<rect x="724" y="1004" width="228" height="247" rx="6" class="note"/><text x="744" y="1044" class="body" font-weight="700">不能混为一谈</text><text x="744" y="1090" class="small">任务已 ACK</text><text x="744" y="1129" class="small">本地支付已成功</text><text x="744" y="1168" class="small">商户通知已处理</text><text x="744" y="1210" class="small">是不同观察点。</text>
+<line x1="48" y1="1292" x2="952" y2="1292" stroke="#dbe5e0"/>
+<text x="48" y="1337" class="body">查询成功、流水入队或队列消费完成，都不能单独证明支付成功。</text>
+<text x="48" y="1385" class="small">简化说明图；Pretran 等平台的详情补查和精确匹配规则见对应专题。</text>
+</svg>

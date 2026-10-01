@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1280" viewBox="0 0 1000 1280" role="img" aria-labelledby="title desc">
+<title id="title">MPAY 收款方案与工具选择</title>
+<desc id="desc">按实际收款方案选择额外工具，主程序为所有方案的基础，流水监听并非必装。</desc>
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0L7 4L0 8" fill="none" stroke="#62706b" stroke-width="1.5"/></marker></defs>
+<style>text{font-family:'Microsoft YaHei','Noto Sans CJK SC',sans-serif;fill:#182a25;letter-spacing:0}.k{font-size:21px;fill:#167965;font-weight:700}.h{font-size:42px;font-weight:700}.sub{font-size:23px;fill:#51645e}.head{font-size:24px;font-weight:700}.body{font-size:23px}.small{font-size:21px;fill:#51645e}.edge{stroke:#62706b;stroke-width:2;fill:none;marker-end:url(#arrow)}.row{fill:#f6f8f7;stroke:#dbe5e0;stroke-width:1.5}.tool{fill:#edf7f4;stroke:#7cae9f;stroke-width:1.5}</style>
+<rect width="1000" height="1280" fill="white"/>
+<text x="48" y="48" class="k">MPAY / 使用指南</text><text x="950" y="48" class="k" text-anchor="end">01</text>
+<text x="48" y="108" class="h">收款方案与工具选择</text>
+<text x="48" y="150" class="sub">先选收款方式，再安装对应工具；不用为了“装全”全部部署。</text>
+<rect x="48" y="182" width="904" height="110" rx="6" fill="#e9f3ef"/>
+<text x="72" y="223" class="head">共同基础：MPAY 主程序</text>
+<text x="72" y="263" class="body">发行包已包含后端、管理后台、商户后台和收银台构建产物。</text>
+<text x="64" y="342" class="head">你已有的条件</text><text x="380" y="342" class="head">使用的插件类型</text><text x="701" y="342" class="head">额外工具</text>
+<rect x="48" y="367" width="269" height="94" rx="5" class="row"/><text x="67" y="407" class="body">官方 API / 支付机构</text><text x="67" y="438" class="body">或 ePay 上游账号</text>
+<path d="M323 414H350" class="edge"/><rect x="365" y="367" width="269" height="94" rx="5" class="row"/><text x="384" y="423" class="body">对应接口型插件</text>
+<path d="M640 414H667" class="edge"/><rect x="683" y="367" width="269" height="94" rx="5" class="tool"/><text x="702" y="407" class="body">通常无需</text><text x="702" y="438" class="body">receipt-watcher</text>
+<rect x="48" y="479" width="269" height="126" rx="5" class="row"/><text x="67" y="528" class="body">支付宝 / 微信</text><text x="67" y="562" class="body">个人收款码</text>
+<path d="M323 542H350" class="edge"/><rect x="365" y="479" width="269" height="126" rx="5" class="row"/><text x="384" y="550" class="body">个人收款通知监听</text>
+<path d="M640 542H667" class="edge"/><rect x="683" y="479" width="269" height="126" rx="5" class="tool"/><text x="702" y="513" class="small">支付宝：安卓通知转发</text><text x="702" y="549" class="small">微信：安卓通知转发</text><text x="702" y="582" class="small">或 Windows wxtool</text>
+<rect x="48" y="623" width="269" height="94" rx="5" class="row"/><text x="67" y="663" class="body">受支持的银行卡</text><text x="67" y="694" class="body">公众号入账消息</text>
+<path d="M323 670H350" class="edge"/><rect x="365" y="623" width="269" height="94" rx="5" class="row"/><text x="384" y="679" class="body">对应银行通知插件</text>
+<path d="M640 670H667" class="edge"/><rect x="683" y="623" width="269" height="94" rx="5" class="tool"/><text x="702" y="679" class="body">Windows wxtool</text>
+<rect x="48" y="735" width="269" height="94" rx="5" class="row"/><text x="67" y="775" class="body">已有平台码牌</text><text x="67" y="806" class="body">及商户后台账号</text>
+<path d="M323 782H350" class="edge"/><rect x="365" y="735" width="269" height="94" rx="5" class="row"/><text x="384" y="791" class="body">静态码牌流水监听</text>
+<path d="M640 782H667" class="edge"/><rect x="683" y="735" width="269" height="94" rx="5" class="tool"/><text x="702" y="775" class="body">direct 或 browser</text><text x="702" y="807" class="small">按精确插件编码选择</text>
+<rect x="48" y="847" width="269" height="94" rx="5" class="row"/><text x="67" y="887" class="body">可创建动态码</text><text x="67" y="918" class="body">或每单收款单</text>
+<path d="M323 894H350" class="edge"/><rect x="365" y="847" width="269" height="94" rx="5" class="row"/><text x="384" y="887" class="body">对应动态收款插件</text><text x="384" y="919" class="small">含天阙 Pretran 动态模式</text>
+<path d="M640 894H667" class="edge"/><rect x="683" y="847" width="269" height="94" rx="5" class="tool"/><text x="702" y="887" class="body">Go direct</text><text x="702" y="919" class="small">按当前内置插件清单</text>
+<rect x="48" y="959" width="269" height="94" rx="5" class="row"/><text x="67" y="999" class="body">支付宝账单接口</text><text x="67" y="1030" class="body">或 USDT TRC20</text>
+<path d="M323 1006H350" class="edge"/><rect x="365" y="959" width="269" height="94" rx="5" class="row"/><text x="384" y="1015" class="body">账单 / 链上监听</text>
+<path d="M640 1006H667" class="edge"/><rect x="683" y="959" width="269" height="94" rx="5" class="tool"/><text x="702" y="1015" class="body">Go direct</text>
+<line x1="48" y1="1090" x2="952" y2="1090" stroke="#dbe5e0"/>
+<text x="48" y="1132" class="head">安装前分别确认</text>
+<text x="48" y="1171" class="body">发行版本包含插件 · 工具支持精确编码 · 授权及上游权限可用</text>
+<text x="48" y="1210" class="small">direct / browser 不自动互相切换；通知监听不等于网页流水监听。</text>
+<text x="48" y="1254" class="small">说明图，不是软件截图。具体能力以对应插件教程为准。</text>
+</svg>
